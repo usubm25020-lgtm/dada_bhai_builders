@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NEXORA STUDIO v34 — Silent Cinema, Auto-Foley &amp; Dynamic Score Engine</title>
+  <title>NEXORA STUDIO v35 — Silent Cinema, Signature Intro &amp; Auto-Foley Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -162,7 +162,7 @@
     <header class="topbar">
       <div class="brand">
         <span class="brand-mark"></span>
-        <h1>NEXORA v34 &nbsp;·&nbsp; <em>Silent Cinema, Auto-Foley &amp; Dynamic Score Studio</em></h1>
+        <h1>NEXORA v35 &nbsp;·&nbsp; <em>Silent Cinema, Signature Intro &amp; Auto-Foley Studio</em></h1>
       </div>
       <div class="badges">
         <span class="pill green" id="sys-status">100% Client GPU Engine</span>
@@ -195,17 +195,17 @@
     <!-- CINEMA SOUND DESIGN & DYNAMIC SCORE ENGINE -->
     <section class="card-box">
       <div class="sec-head">
-        <h2><span class="step-tag">SOUND DESIGN</span> Auto-Foley Physics + 3-Stage Dynamic Cinema Score</h2>
-        <span class="pill green">Zero TTS Server • Instant Render • Hollywood Foley</span>
+        <h2><span class="step-tag">SOUND DESIGN</span> Auto-Foley Physics + Soft Cinema Pad</h2>
+        <span class="pill green">Soft Subtle BGM • Crisp Theater SFX</span>
       </div>
       <div class="sound-design-box">
         <div class="grid-3" style="margin-bottom: 10px;">
           <div class="field">
-            <label for="proj-score-mood">Dynamic Cinema Score (BGM)</label>
+            <label for="proj-score-mood">Background Cinema Score (Subtle)</label>
             <select id="proj-score-mood">
-              <option value="dark_tension" selected>Dark Psychology Tension (Sub-Pulse + Clock + Arp)</option>
-              <option value="cyber_thriller">Cyber Thriller Pulse (Deep Bass + Synth Tension)</option>
-              <option value="inspiring_focus">Deep Focus Editorial (Warm Piano + Ambient Pad)</option>
+              <option value="dark_tension" selected>Dark Analog Strings &amp; Sub-Pulse (Soft &amp; Deep)</option>
+              <option value="cyber_thriller">Cyber Thriller Bass Pad (Dark Tension)</option>
+              <option value="inspiring_focus">Warm Ambient Editorial Pad (Calm)</option>
               <option value="custom_only">Use My Uploaded BGM MP3 Only</option>
             </select>
           </div>
@@ -213,22 +213,22 @@
             <label for="proj-foley-mode">Auto-Foley Visual Sound Sync</label>
             <select id="proj-foley-mode">
               <option value="full_foley" selected>Full Hollywood Foley (Every Text, Card &amp; Ring Sounds)</option>
-              <option value="subtle_foley">Clean Minimal Foley (Key Impacts &amp; Ticks)</option>
+              <option value="subtle_foley">Clean Minimal Foley (Key Impacts &amp; Transitions)</option>
               <option value="json_only">JSON Explicit SFX Only</option>
             </select>
           </div>
           <div class="field">
             <label for="exp-sfx-gain">SFX &amp; Foley Punch Level</label>
             <select id="exp-sfx-gain">
-              <option value="3.0" selected>Pro Cinema Punch (3.0x — Recommended)</option>
-              <option value="3.8">Heavy IMAX Impact (3.8x)</option>
-              <option value="2.0">Balanced Editorial (2.0x)</option>
+              <option value="3.2" selected>Pro Cinema Hall Punch (3.2x — Recommended)</option>
+              <option value="4.0">Heavy IMAX Impact (4.0x)</option>
+              <option value="2.2">Balanced Editorial (2.2x)</option>
             </select>
           </div>
         </div>
         <div class="btn-row">
-          <button type="button" class="btn btn-green" onclick="previewFoleyShowcase()">🔊 Test Hollywood Foley &amp; Sub-Bass</button>
-          <span style="font-size:11px; color:var(--muted);">28 Procedural Foley SFX + Auto-Ducking BGM + Sub-Bass Chest Thump Active</span>
+          <button type="button" class="btn btn-green" onclick="previewFoleyShowcase()">🔊 Test Cinema Foley &amp; Sub-Bass</button>
+          <span style="font-size:11px; color:var(--muted);">BGM lowered (-50%) so Foley &amp; Sub-Bass hit like a movie theater</span>
         </div>
       </div>
     </section>
@@ -238,14 +238,15 @@
       <div class="sec-head">
         <h2><span class="step-tag">STEP 1</span> Motion Blueprint &amp; Multi-Chapter Stitch Queue</h2>
         <div class="btn-row">
-          <button type="button" class="btn" onclick="loadDefaultDemo()">✨ Load v34 Silent Cinema Demo</button>
+          <button type="button" class="btn btn-gold" onclick="loadSignatureIntroPreview()">🎬 Preview MindDecode Signature Intro (11s)</button>
+          <button type="button" class="btn" onclick="loadDefaultDemo()">✨ Load v35 Demo</button>
         </div>
       </div>
 
       <div class="grid-3">
         <div class="field">
           <label for="proj-title">Output MP4 File Name</label>
-          <input type="text" id="proj-title" value="MindDecode_SilentCinema_v34" />
+          <input type="text" id="proj-title" value="MindDecode_SilentCinema_v35" />
         </div>
         <div class="field">
           <label for="proj-aspect">Aspect Ratio</label>
@@ -280,7 +281,7 @@
           <span class="pill green" id="queue-summary">0 Chapters (Single Clip Mode)</span>
         </div>
         <div style="font-size:11px; color:var(--muted); margin-top:4px;">
-          Ekta single clip render korte chaile direct Render chapo, ar multiple parts jorte chaile Part 1, Part 2... add kore 1-ta continuous MP4 export koro.
+          Part 1, Part 2, Part 3, Part 4 add kore Render chapo—auto-signature ON thakle shurute MindDecode 11s Signature Intro nijei boshe jabe!
         </div>
         <div class="queue-list" id="queue-list"></div>
       </div>
@@ -295,8 +296,8 @@
       <div class="asset-grid" id="asset-grid"></div>
       <div class="audio-grid">
         <div class="audio-slot">
-          <div style="font-size:12px; font-weight:700;">🎵 Custom Background Music MP3 (Auto-Ducked on Big SFX)</div>
-          <div style="font-size:11px; color:var(--muted);" id="bgm-status">Built-in 3-Stage Dynamic Cinema Score Active</div>
+          <div style="font-size:12px; font-weight:700;">🎵 Custom Background Music MP3 (Subtle &amp; Auto-Ducked)</div>
+          <div style="font-size:11px; color:var(--muted);" id="bgm-status">Built-in Soft Dark Analog Cinema Score Active</div>
           <div class="btn-row" style="margin-top:4px;">
             <label class="btn btn-gold" style="width:fit-content;">
               ⬆ Upload BGM MP3
@@ -352,6 +353,10 @@
       </div>
 
       <div class="toggle-grid">
+        <label class="toggle-row" style="color:var(--gold);">
+          <input type="checkbox" id="chk-auto-signature" checked />
+          <span>🎬 Auto-Prepend MindDecode 11s Signature Intro (Headphone + 100% Volume Hook)</span>
+        </label>
         <label class="toggle-row">
           <input type="checkbox" id="chk-letterbox" />
           <span>Cinema 2.39:1 Widescreen Letterbox Bars</span>
@@ -368,7 +373,7 @@
       </div>
 
       <div class="prog-track"><div id="prog-fill"></div></div>
-      <div style="font-size:12px; color:#cbd5e1; font-weight:600;" id="status-txt">Ready — 100% Client-Side GPU &amp; Auto-Foley Sound Engine Online.</div>
+      <div style="font-size:12px; color:#cbd5e1; font-weight:600;" id="status-txt">Ready — Auto-Signature Intro + Soft Cinema Score + Foley Engine Online.</div>
       <div class="err-box" id="render-err"></div>
       <div id="export-result"></div>
     </section>
@@ -376,7 +381,7 @@
 
   <script>
     // =========================================================================
-    // 1. GLOBAL ENGINE STATE & CACHED GPU TEXTURES (NEXORA v34 SILENT CINEMA)
+    // 1. GLOBAL ENGINE STATE & CACHED GPU TEXTURES (NEXORA v35 FINAL MASTER)
     // =========================================================================
     let blueprint = null;
     let chapterQueue = [];
@@ -469,8 +474,7 @@
       return beatEnergy;
     }
 
-    // ==================== PART 1 / 4 ENDS HERE — PASTE PART 2 DIRECTLY BELOW ====================
-    // =========================================================================
+    // ==================== PART 1 / 4 ENDS HERE — PASTE PART 2 DIRECTLY BELOW ====================    // =========================================================================
     // 2. EASINGS, KEYFRAMES & GEOMETRY HELPERS
     // =========================================================================
     const EASINGS = {
@@ -588,7 +592,7 @@
     }
 
     // =========================================================================
-    // 3. 28-SFX HOLLYWOOD FOLEY & CINEMA SOUND SYNTHESIZER
+    // 3. 28-SFX HOLLYWOOD FOLEY & CINEMA SOUND SYNTHESIZER (CRISP & REALISTIC)
     // =========================================================================
     const BIG_IMPACT_SFX = new Set(["braam", "bass_drop", "hit", "sub_thud", "rgb_glitch"]);
 
@@ -607,50 +611,50 @@
         flt.frequency.exponentialRampToValueAtTime(210, when + dur);
         const g = actx.createGain();
         g.gain.setValueAtTime(0.001, when);
-        g.gain.linearRampToValueAtTime((type === "whip" ? 0.42 : 0.28) * volScale, when + dur * 0.30);
+        g.gain.linearRampToValueAtTime((type === "whip" ? 0.44 : 0.30) * volScale, when + dur * 0.30);
         g.gain.exponentialRampToValueAtTime(0.001, when + dur);
         src.connect(flt); flt.connect(g); g.connect(dest);
         src.start(when); src.stop(when + dur + 0.02);
 
-      } else if (type === "pop" || type === "tick" || type === "digital_tick") {
-        const o = actx.createOscillator(), g = actx.createGain();
-        o.type = type === "digital_tick" ? "triangle" : "sine";
-        o.frequency.setValueAtTime(type === "digital_tick" ? 1320 : (type === "tick" ? 1050 : 350), when);
-        o.frequency.exponentialRampToValueAtTime(type === "pop" ? 640 : 520, when + 0.048);
-        g.gain.setValueAtTime(0.001, when);
-        g.gain.linearRampToValueAtTime((type === "digital_tick" ? 0.20 : 0.30) * volScale, when + 0.006);
-        g.gain.exponentialRampToValueAtTime(0.001, when + 0.075);
-        o.connect(g); g.connect(dest); o.start(when); o.stop(when + 0.09);
-
-      } else if (type === "thud" || type === "sub_thud") {
-        const dur = type === "sub_thud" ? 0.32 : 0.20;
+      } else if (type === "pop" || type === "tick") {
         const o = actx.createOscillator(), g = actx.createGain();
         o.type = "sine";
-        o.frequency.setValueAtTime(type === "sub_thud" ? 128 : 155, when);
-        o.frequency.exponentialRampToValueAtTime(34, when + dur * 0.85);
-        g.gain.setValueAtTime((type === "sub_thud" ? 0.56 : 0.48) * volScale, when);
+        o.frequency.setValueAtTime(type === "tick" ? 980 : 340, when);
+        o.frequency.exponentialRampToValueAtTime(type === "pop" ? 640 : 480, when + 0.045);
+        g.gain.setValueAtTime(0.001, when);
+        g.gain.linearRampToValueAtTime(0.28 * volScale, when + 0.006);
+        g.gain.exponentialRampToValueAtTime(0.001, when + 0.07);
+        o.connect(g); g.connect(dest); o.start(when); o.stop(when + 0.085);
+
+      } else if (type === "thud" || type === "sub_thud") {
+        const dur = type === "sub_thud" ? 0.34 : 0.22;
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(type === "sub_thud" ? 124 : 150, when);
+        o.frequency.exponentialRampToValueAtTime(32, when + dur * 0.85);
+        g.gain.setValueAtTime((type === "sub_thud" ? 0.58 : 0.48) * volScale, when);
         g.gain.exponentialRampToValueAtTime(0.001, when + dur);
         o.connect(g); g.connect(dest); o.start(when); o.stop(when + dur + 0.02);
 
       } else if (type === "click" || type === "typing" || type === "mech_key" || type === "switch_snap") {
         const o = actx.createOscillator(), g = actx.createGain();
         o.type = "triangle";
-        const f0 = type === "switch_snap" ? 2100 : (type === "mech_key" ? 1750 : 1480);
+        const f0 = type === "switch_snap" ? 1950 : (type === "mech_key" ? 1620 : 1420);
         o.frequency.setValueAtTime(f0, when);
-        o.frequency.exponentialRampToValueAtTime(340, when + 0.028);
-        g.gain.setValueAtTime((type === "mech_key" ? 0.22 : 0.32) * volScale, when);
-        g.gain.exponentialRampToValueAtTime(0.001, when + 0.042);
-        o.connect(g); g.connect(dest); o.start(when); o.stop(when + 0.05);
+        o.frequency.exponentialRampToValueAtTime(320, when + 0.026);
+        g.gain.setValueAtTime((type === "mech_key" ? 0.20 : 0.30) * volScale, when);
+        g.gain.exponentialRampToValueAtTime(0.001, when + 0.04);
+        o.connect(g); g.connect(dest); o.start(when); o.stop(when + 0.048);
 
       } else if (type === "pen" || type === "paper" || type === "paper_slide") {
-        const dur = type === "pen" ? 0.38 : 0.26;
+        const dur = type === "pen" ? 0.36 : 0.26;
         const buf = actx.createBuffer(1, Math.floor(actx.sampleRate * dur), actx.sampleRate);
         const d = buf.getChannelData(0);
         for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * 0.55;
         const src = actx.createBufferSource(); src.buffer = buf;
         const flt = actx.createBiquadFilter();
         flt.type = type === "pen" ? "highpass" : "bandpass";
-        flt.frequency.value = type === "pen" ? 2200 : 1250;
+        flt.frequency.value = type === "pen" ? 2200 : 1200;
         const g = actx.createGain();
         g.gain.setValueAtTime(0.001, when);
         g.gain.linearRampToValueAtTime(0.24 * volScale, when + 0.035);
@@ -659,32 +663,31 @@
         src.start(when); src.stop(when + dur + 0.02);
 
       } else if (type === "hit" || type === "bass_drop") {
-        const dur = type === "bass_drop" ? 0.95 : 0.46;
+        const dur = type === "bass_drop" ? 0.98 : 0.48;
         const o = actx.createOscillator(), g = actx.createGain();
         o.type = "sine";
-        o.frequency.setValueAtTime(type === "bass_drop" ? 98 : 124, when);
+        o.frequency.setValueAtTime(type === "bass_drop" ? 96 : 122, when);
         o.frequency.exponentialRampToValueAtTime(26, when + dur * 0.86);
-        g.gain.setValueAtTime((type === "bass_drop" ? 0.68 : 0.56) * volScale, when);
+        g.gain.setValueAtTime((type === "bass_drop" ? 0.72 : 0.58) * volScale, when);
         g.gain.exponentialRampToValueAtTime(0.001, when + dur);
         o.connect(g); g.connect(dest); o.start(when); o.stop(when + dur + 0.04);
 
-        // Crisp transient snap layer for cinema punch
         const snap = actx.createOscillator(), sg = actx.createGain();
-        snap.type = "triangle"; snap.frequency.setValueAtTime(840, when);
+        snap.type = "triangle"; snap.frequency.setValueAtTime(820, when);
         snap.frequency.exponentialRampToValueAtTime(90, when + 0.045);
         sg.gain.setValueAtTime(0.30 * volScale, when);
         sg.gain.exponentialRampToValueAtTime(0.001, when + 0.05);
         snap.connect(sg); sg.connect(dest); snap.start(when); snap.stop(when + 0.06);
 
       } else if (type === "braam") {
-        const dur = 1.35;
+        const dur = 1.40;
         [55, 110.5, 165].forEach((f, idx) => {
           const o = actx.createOscillator(), flt = actx.createBiquadFilter(), g = actx.createGain();
           o.type = "sawtooth"; o.frequency.setValueAtTime(f, when);
-          flt.type = "lowpass"; flt.frequency.setValueAtTime(440, when);
-          flt.frequency.exponentialRampToValueAtTime(115, when + dur);
+          flt.type = "lowpass"; flt.frequency.setValueAtTime(420, when);
+          flt.frequency.exponentialRampToValueAtTime(110, when + dur);
           g.gain.setValueAtTime(0.001, when);
-          g.gain.linearRampToValueAtTime((idx === 0 ? 0.36 : 0.16) * volScale, when + 0.06);
+          g.gain.linearRampToValueAtTime((idx === 0 ? 0.38 : 0.17) * volScale, when + 0.06);
           g.gain.exponentialRampToValueAtTime(0.001, when + dur);
           o.connect(flt); flt.connect(g); g.connect(dest);
           o.start(when); o.stop(when + dur + 0.05);
@@ -696,19 +699,19 @@
           o.type = "sine";
           o.frequency.setValueAtTime(idx === 0 ? 84 : 68, when + off);
           o.frequency.exponentialRampToValueAtTime(30, when + off + 0.17);
-          g.gain.setValueAtTime(0.55 * volScale, when + off);
+          g.gain.setValueAtTime(0.56 * volScale, when + off);
           g.gain.exponentialRampToValueAtTime(0.001, when + off + 0.19);
           o.connect(g); g.connect(dest); o.start(when + off); o.stop(when + off + 0.21);
         });
 
       } else if (type === "glitch_zap" || type === "rgb_glitch") {
-        const dur = 0.20;
+        const dur = 0.19;
         const o = actx.createOscillator(), g = actx.createGain();
         o.type = "sawtooth";
-        o.frequency.setValueAtTime(980, when);
-        o.frequency.setValueAtTime(220, when + 0.05);
-        o.frequency.setValueAtTime(1540, when + 0.11);
-        g.gain.setValueAtTime(0.28 * volScale, when);
+        o.frequency.setValueAtTime(940, when);
+        o.frequency.setValueAtTime(210, when + 0.05);
+        o.frequency.setValueAtTime(1480, when + 0.11);
+        g.gain.setValueAtTime(0.26 * volScale, when);
         g.gain.exponentialRampToValueAtTime(0.001, when + dur);
         o.connect(g); g.connect(dest); o.start(when); o.stop(when + dur + 0.02);
 
@@ -734,7 +737,7 @@
           const o = actx.createOscillator(), g = actx.createGain();
           o.type = "sine"; o.frequency.setValueAtTime(f, when + idx * 0.055);
           g.gain.setValueAtTime(0.001, when + idx * 0.055);
-          g.gain.linearRampToValueAtTime(0.26 * volScale, when + idx * 0.055 + 0.01);
+          g.gain.linearRampToValueAtTime(0.24 * volScale, when + idx * 0.055 + 0.01);
           g.gain.exponentialRampToValueAtTime(0.001, when + idx * 0.055 + 0.34);
           o.connect(g); g.connect(dest); o.start(when + idx * 0.055); o.stop(when + idx * 0.055 + 0.36);
         });
@@ -742,9 +745,9 @@
       } else if (type === "clock") {
         const o = actx.createOscillator(), g = actx.createGain();
         o.type = "triangle";
-        o.frequency.setValueAtTime(1650, when);
-        o.frequency.exponentialRampToValueAtTime(680, when + 0.018);
-        g.gain.setValueAtTime(0.28 * volScale, when);
+        o.frequency.setValueAtTime(1550, when);
+        o.frequency.exponentialRampToValueAtTime(640, when + 0.018);
+        g.gain.setValueAtTime(0.24 * volScale, when);
         g.gain.exponentialRampToValueAtTime(0.001, when + 0.03);
         o.connect(g); g.connect(dest); o.start(when); o.stop(when + 0.035);
 
@@ -767,7 +770,7 @@
         o.type = "sine";
         o.frequency.setValueAtTime(1046.5, when);
         g.gain.setValueAtTime(0.001, when);
-        g.gain.linearRampToValueAtTime(0.25 * volScale, when + 0.015);
+        g.gain.linearRampToValueAtTime(0.22 * volScale, when + 0.015);
         g.gain.exponentialRampToValueAtTime(0.001, when + 0.65);
         o.connect(g); g.connect(dest); o.start(when); o.stop(when + 0.68);
 
@@ -804,41 +807,31 @@
             const step = p.step || 0.26;
             words.forEach((_, wi) => {
               if (isFull || wi === 0) {
-                events.push({ t: st + wi * step, type: wi === 0 ? "air_whoosh" : "mech_key", vol: wi === 0 ? 0.72 : 0.42 });
+                events.push({ t: st + wi * step, type: wi === 0 ? "air_whoosh" : "mech_key", vol: wi === 0 ? 0.72 : 0.38 });
               }
             });
           } else if (type === "text" && p.reveal === "typewriter") {
-            const ticks = 8;
-            for (let k = 0; k < ticks; k++) {
-              events.push({ t: st + k * 0.24, type: "mech_key", vol: 0.45 });
-            }
+            for (let k = 0; k < 8; k++) events.push({ t: st + k * 0.24, type: "mech_key", vol: 0.40 });
           } else if (type === "card" || type === "group") {
-            if (st > 0.1 && isFull) events.push({ t: st, type: "paper_slide", vol: 0.58 });
+            if (st > 0.1 && isFull) events.push({ t: st, type: "paper_slide", vol: 0.56 });
           } else if (type === "stat_ring" || type === "counter") {
-            if (isFull) {
-              for (let k = 0; k < 5; k++) events.push({ t: st + k * 0.30, type: "digital_tick", vol: 0.42 });
-            }
-            events.push({ t: st + 1.55, type: "vault_lock", vol: 0.70 });
-          } else if (type === "chart" || type === "bar_chart" || type === "timeline_bar") {
-            if (isFull) {
-              for (let k = 0; k < 4; k++) events.push({ t: st + k * 0.45, type: "digital_tick", vol: 0.40 });
-            }
+            events.push({ t: st + 1.55, type: "vault_lock", vol: 0.68 });
           } else if (type === "spotlight") {
-            events.push({ t: st, type: "switch_snap", vol: 0.75 });
+            events.push({ t: st, type: "switch_snap", vol: 0.72 });
           } else if (type === "callout_pin") {
-            events.push({ t: st, type: "sonar_ping", vol: 0.55 });
+            events.push({ t: st, type: "sonar_ping", vol: 0.52 });
           } else if (type === "cross_out") {
             events.push({ t: st, type: "pen", vol: 0.72 });
           } else if (type === "circle" || type === "arrow") {
-            if (isFull) events.push({ t: st, type: "pen", vol: 0.62 });
+            if (isFull) events.push({ t: st, type: "pen", vol: 0.60 });
           } else if (type === "chat_bubble") {
-            events.push({ t: st, type: "pop", vol: 0.78 });
+            events.push({ t: st, type: "pop", vol: 0.76 });
           } else if (type === "split_wipe") {
-            events.push({ t: st, type: "air_whoosh", vol: 0.68 });
+            events.push({ t: st, type: "air_whoosh", vol: 0.66 });
           } else if (type === "chroma_flash") {
-            events.push({ t: st, type: "rgb_glitch", vol: 0.85 });
+            events.push({ t: st, type: "rgb_glitch", vol: 0.80 });
           } else if (type === "battery_meter" || type === "synapse_net") {
-            events.push({ t: st, type: "sonar_ping", vol: 0.58 });
+            events.push({ t: st, type: "sonar_ping", vol: 0.52 });
           }
 
           if (type === "group" && Array.isArray(l.children)) {
@@ -856,80 +849,82 @@
       const dest = liveAnalyser || actx.destination;
       const now = actx.currentTime + 0.05;
       triggerSfx(actx, dest, "braam", now, 1.0);
-      triggerSfx(actx, dest, "mech_key", now + 0.55, 0.9);
-      triggerSfx(actx, dest, "mech_key", now + 0.72, 0.9);
-      triggerSfx(actx, dest, "digital_tick", now + 1.05, 0.9);
-      triggerSfx(actx, dest, "vault_lock", now + 1.35, 1.0);
-      triggerSfx(actx, dest, "whip", now + 1.85, 1.0);
-      triggerSfx(actx, dest, "bass_drop", now + 2.05, 1.05);
-      document.getElementById("status-txt").textContent = "🔊 Playing Hollywood Foley Sequence (Braam → Mech Keys → Vault Lock → Whip → Bass Drop)!";
+      triggerSfx(actx, dest, "mech_key", now + 0.55, 0.85);
+      triggerSfx(actx, dest, "mech_key", now + 0.72, 0.85);
+      triggerSfx(actx, dest, "vault_lock", now + 1.15, 1.0);
+      triggerSfx(actx, dest, "whip", now + 1.65, 1.0);
+      triggerSfx(actx, dest, "bass_drop", now + 1.85, 1.05);
+      document.getElementById("status-txt").textContent = "🔊 Playing Clean Cinema Hall Foley (Braam → Mech Keys → Vault Lock → Whip → Bass Drop)!";
     }
 
     // =========================================================================
-    // 5. 3-STAGE DYNAMIC CINEMA SCORE & 3-BUS OFFLINE MASTERING
+    // 5. SOFT ANALOG CINEMA SCORE (-50% SUBTLE BGM) & 3-BUS OFFLINE MASTERING
     // =========================================================================
     function startDynamicCinemaScore(actx, dest, t0, dur, mood, impactTimes) {
       if (mood === "custom_only") return;
 
       const masterBgm = actx.createGain();
-      const baseVol = 0.16, dipVol = 0.055;
-      masterBgm.gain.setValueAtTime(baseVol, t0);
+      // Subtle low BGM level so theater SFX & Foley shine crystal clear!
+      const baseVol = 0.105, dipVol = 0.028;
+      masterBgm.gain.setValueAtTime(0.001, t0);
+      masterBgm.gain.linearRampToValueAtTime(baseVol, t0 + 0.65);
 
-      // Auto-dip BGM behind major cinema impacts so SFX hit 10x harder
       for (const imp of impactTimes) {
         masterBgm.gain.setTargetAtTime(dipVol, t0 + Math.max(0, imp - 0.06), 0.04);
-        masterBgm.gain.setTargetAtTime(baseVol, t0 + imp + 0.38, 0.14);
+        masterBgm.gain.setTargetAtTime(baseVol, t0 + imp + 0.42, 0.16);
       }
-      masterBgm.gain.setTargetAtTime(0.0001, t0 + Math.max(0.2, dur - 0.8), 0.30);
+      masterBgm.gain.setTargetAtTime(0.0001, t0 + Math.max(0.2, dur - 0.9), 0.35);
 
       const flt = actx.createBiquadFilter();
       flt.type = "lowpass";
-      flt.frequency.value = mood === "cyber_thriller" ? 620 : (mood === "inspiring_focus" ? 880 : 460);
+      flt.frequency.setValueAtTime(mood === "inspiring_focus" ? 480 : 285, t0);
+      flt.Q.value = 1.3;
       flt.connect(masterBgm);
       masterBgm.connect(dest);
 
-      // Layer 1: Warm Sub-Bass & Atmospheric Chord Bed
-      const chords = mood === "inspiring_focus"
-        ? [65.41, 98.00, 130.81, 164.81]   // C Major 9 warm
+      const voices = mood === "inspiring_focus"
+        ? [
+            { f: 65.41, type: "sine", g: 0.42 },
+            { f: 130.81, type: "triangle", g: 0.15 },
+            { f: 196.00, type: "sine", g: 0.11 },
+            { f: 246.94, type: "sine", g: 0.08 }
+          ]
         : (mood === "cyber_thriller"
-          ? [49.00, 73.42, 98.00, 116.54]   // G Minor dark pulse
-          : [55.00, 82.41, 110.00, 130.81]); // A Minor psychological tension
+          ? [
+              { f: 49.00, type: "sine", g: 0.46 },
+              { f: 98.00, type: "sawtooth", g: 0.065 },
+              { f: 98.45, type: "sawtooth", g: 0.065 },
+              { f: 146.83, type: "triangle", g: 0.10 }
+            ]
+          : [
+              { f: 55.00, type: "sine", g: 0.46 },
+              { f: 110.00, type: "sawtooth", g: 0.06 },
+              { f: 110.55, type: "sawtooth", g: 0.06 },
+              { f: 164.81, type: "triangle", g: 0.10 },
+              { f: 261.63, type: "sine", g: 0.065 }
+            ]);
 
-      chords.forEach((freq, idx) => {
+      voices.forEach(v => {
         const osc = actx.createOscillator();
-        osc.type = idx === 0 ? "sine" : "triangle";
-        osc.frequency.value = freq;
+        osc.type = v.type;
+        osc.frequency.setValueAtTime(v.f, t0);
         const og = actx.createGain();
-        og.gain.value = idx === 0 ? 0.38 : 0.12;
+        og.gain.value = v.g;
         osc.connect(og); og.connect(flt);
-        osc.start(t0); osc.stop(t0 + dur + 0.5);
+        osc.start(t0); osc.stop(t0 + dur + 0.6);
       });
 
-      // Layer 2: Rhythmic Sub-Pulse / Tension Clock Tick (keeps silent video gripping!)
-      const stepSec = mood === "cyber_thriller" ? 0.50 : (mood === "inspiring_focus" ? 1.00 : 0.75);
-      for (let st = 0.5; st < dur - 0.6; st += stepSec) {
-        const beatIdx = Math.round(st / stepSec);
-        if (mood === "inspiring_focus") {
-          const notes = [261.63, 329.63, 392.00, 493.88];
-          const o = actx.createOscillator(), g = actx.createGain();
-          o.type = "sine";
-          o.frequency.setValueAtTime(notes[beatIdx % notes.length], t0 + st);
-          g.gain.setValueAtTime(0.001, t0 + st);
-          g.gain.linearRampToValueAtTime(0.055, t0 + st + 0.03);
-          g.gain.exponentialRampToValueAtTime(0.001, t0 + st + 0.75);
-          o.connect(g); g.connect(masterBgm);
-          o.start(t0 + st); o.stop(t0 + st + 0.8);
-        } else {
-          // Subtle psychological pulse + clock tick
-          const o = actx.createOscillator(), g = actx.createGain();
-          o.type = beatIdx % 2 === 0 ? "sine" : "triangle";
-          o.frequency.setValueAtTime(beatIdx % 2 === 0 ? 62 : 1280, t0 + st);
-          o.frequency.exponentialRampToValueAtTime(beatIdx % 2 === 0 ? 36 : 620, t0 + st + 0.06);
-          g.gain.setValueAtTime(beatIdx % 2 === 0 ? 0.14 : 0.032, t0 + st);
-          g.gain.exponentialRampToValueAtTime(0.001, t0 + st + 0.08);
-          o.connect(g); g.connect(masterBgm);
-          o.start(t0 + st); o.stop(t0 + st + 0.10);
-        }
+      // Gentle sub-bass heartbeat pulse every 2.0s (zero high-pitched beeps)
+      for (let st = 1.0; st < dur - 0.8; st += 2.0) {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(64, t0 + st);
+        o.frequency.exponentialRampToValueAtTime(32, t0 + st + 0.28);
+        g.gain.setValueAtTime(0.001, t0 + st);
+        g.gain.linearRampToValueAtTime(0.18, t0 + st + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + st + 0.34);
+        o.connect(g); g.connect(masterBgm);
+        o.start(t0 + st); o.stop(t0 + st + 0.38);
       }
     }
 
@@ -939,7 +934,6 @@
       const totalSamples = Math.ceil((totalDur + 0.25) * sampleRate);
       const offCtx = new OfflineAudioContext(2, totalSamples, sampleRate);
 
-      // Master Broadcast Limiter (-1.5dB True Peak)
       const limiter = offCtx.createDynamicsCompressor();
       limiter.threshold.value = -2.0;
       limiter.knee.value = 6.0;
@@ -948,20 +942,17 @@
       limiter.release.value = 0.12;
       limiter.connect(offCtx.destination);
 
-      // BUS 1: PUNCHY FOLEY & SFX BUS
-      const sfxGainVal = parseFloat(document.getElementById("exp-sfx-gain").value) || 3.0;
+      const sfxGainVal = parseFloat(document.getElementById("exp-sfx-gain").value) || 3.2;
       const sfxEq = offCtx.createBiquadFilter();
       sfxEq.type = "highshelf"; sfxEq.frequency.value = 2500; sfxEq.gain.value = 3.8;
       const sfxBus = offCtx.createGain();
       sfxBus.gain.value = sfxGainVal;
       sfxBus.connect(sfxEq); sfxEq.connect(limiter);
 
-      // BUS 2: DYNAMIC CINEMA SCORE / BGM BUS
       const bgmBus = offCtx.createGain();
       bgmBus.gain.value = 1.0;
       bgmBus.connect(limiter);
 
-      // BUS 3: OPTIONAL CUSTOM VOICE FILE BUS
       const voiceBus = offCtx.createGain();
       voiceBus.gain.value = 1.05;
       voiceBus.connect(limiter);
@@ -970,7 +961,6 @@
       const scoreMood = document.getElementById("proj-score-mood").value;
       const impactTimes = [];
 
-      // Schedule Explicit JSON SFX + Auto-Foley Events across all chapters
       for (const seg of timelinePlan.segments) {
         const explicitSfx = Array.isArray(seg.chapter.sfx) ? seg.chapter.sfx : [];
         const autoSfx = generateAutoFoleyEvents(seg.chapter, foleyMode);
@@ -986,10 +976,9 @@
         autoSfx.forEach(a => {
           if (a.t >= 0 && a.t <= seg.duration) {
             const absT = seg.offset + a.t;
-            // Avoid stacking identical SFX within 0.08s
             const clash = explicitSfx.some(e => Math.abs((seg.offset + e.t) - absT) < 0.08);
             if (!clash) {
-              triggerSfx(offCtx, sfxBus, a.type, absT, a.vol || 0.7);
+              triggerSfx(offCtx, sfxBus, a.type, absT, a.vol || 0.72);
               if (BIG_IMPACT_SFX.has(a.type)) impactTimes.push(absT);
             }
           }
@@ -1000,7 +989,6 @@
         }
       }
 
-      // Optional Custom Voice File
       if (customVoiceFile) {
         if (!customVoiceBuffer) {
           customVoiceBuffer = await offCtx.decodeAudioData(await customVoiceFile.arrayBuffer());
@@ -1012,7 +1000,6 @@
         impactTimes.push(0.2);
       }
 
-      // Custom BGM MP3 or Built-In 3-Stage Dynamic Cinema Score
       if (customBgmFile) {
         if (!customBgmBuffer) {
           customBgmBuffer = await offCtx.decodeAudioData(await customBgmFile.arrayBuffer());
@@ -1020,11 +1007,11 @@
         const bSrc = offCtx.createBufferSource();
         bSrc.buffer = customBgmBuffer; bSrc.loop = true;
         const bGain = offCtx.createGain();
-        const baseVol = 0.24, dipVol = 0.09;
+        const baseVol = 0.14, dipVol = 0.045;
         bGain.gain.setValueAtTime(baseVol, 0);
         for (const imp of impactTimes) {
           bGain.gain.setTargetAtTime(dipVol, Math.max(0, imp - 0.06), 0.04);
-          bGain.gain.setTargetAtTime(baseVol, imp + 0.38, 0.14);
+          bGain.gain.setTargetAtTime(baseVol, imp + 0.42, 0.16);
         }
         bSrc.connect(bGain); bGain.connect(bgmBus);
         bSrc.start(0); bSrc.stop(totalDur + 0.1);
@@ -1034,7 +1021,6 @@
 
       const rendered = await offCtx.startRendering();
 
-      // Build 30fps Audio Envelope so visuals pulse with the soundtrack & SFX!
       const envLen = Math.ceil((totalDur + 1) * 30);
       exportAudioEnvelope = new Float32Array(envLen);
       const ch0 = rendered.getChannelData(0);
@@ -1198,7 +1184,7 @@
     }
 
     // =========================================================================
-    // 7. EDITORIAL & SILENT STORYTELLING LAYER RENDERER (v34 FULL SUITE)
+    // 7. EDITORIAL & SILENT STORYTELLING LAYER RENDERER (v35 FULL SUITE)
     // =========================================================================
     function syncVideoAssetTime(asset, localT, playingNow) {
       if (!asset || asset.type !== "video" || !asset.el) return;
@@ -1278,7 +1264,6 @@
         return;
       }
 
-      // NEW v34 VFX: RGB CHROMATIC GLITCH FLASH TRANSITION
       if (type === "chroma_flash") {
         c.globalCompositeOperation = "screen";
         const prog = Math.max(0, Math.min(1, tr.progress));
@@ -1348,7 +1333,25 @@
           break;
         }
 
-        // NEW v34 VFX: BEAT-SYNCED DRAMATIC WORD SLAM (FOR SILENT CINEMA IMPACT)
+        // NEW v35 VFX: EXPANDING ACOUSTIC SOUND WAVE RINGS (DOLBY / HEADPHONE SIGNATURE)
+        case "sound_waves": {
+          const maxR = p.maxR || 220;
+          const rings = p.rings || 4;
+          const col = p.color || "#E5B94C";
+          const speed = p.speed || 0.75;
+          for (let i = 0; i < rings; i++) {
+            const phase = ((t * speed) + (i / rings)) % 1;
+            const r = 34 + phase * (maxR - 34);
+            const alpha = Math.pow(1 - phase, 1.6) * (0.45 + beatEnergy * 0.35);
+            c.strokeStyle = hexToRgba(col, Math.min(0.85, alpha));
+            c.lineWidth = 2.4 * (1 - phase * 0.5);
+            c.beginPath();
+            c.arc(0, 0, r, 0, Math.PI * 2);
+            c.stroke();
+          }
+          break;
+        }
+
         case "word_slam": {
           const u = Math.max(0, Math.min(1, localT / (p.slamDur || 0.26)));
           const slamScale = 1.65 - 0.65 * EASINGS.easeOutQuart(u);
@@ -1385,7 +1388,6 @@
           break;
         }
 
-        // NEW v34 VFX: NEURAL SYNAPSE NETWORK (PSYCHOLOGY / BRAIN CONNECTIONS)
         case "synapse_net": {
           const w = p.w || 520, h = p.h || 280;
           const col = p.color || "#E5B94C";
@@ -1398,7 +1400,6 @@
             { x: w * 0.38, y: h * 0.14, lbl: p.n4 || "ACTION" }
           ];
 
-          // Glowing Synaptic Connections
           for (let i = 0; i < nodes.length - 1; i++) {
             const segProg = Math.max(0, Math.min(1, (prog * (nodes.length - 1)) - i));
             if (segProg <= 0) continue;
@@ -1410,7 +1411,6 @@
             c.lineWidth = 2.4;
             c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(bx, by); c.stroke();
 
-            // Traveling electrical pulse dot
             const pulseU = (t * 1.4 + i * 0.3) % 1;
             if (segProg >= 0.98) {
               const px = a.x + (b.x - a.x) * pulseU;
@@ -1438,7 +1438,6 @@
           break;
         }
 
-        // NEW v34 VFX: LIVE BATTERY / WILLPOWER ENERGY METER
         case "battery_meter": {
           const w = p.w || 340, h = p.h || 96;
           const pct = Math.max(0.04, Math.min(1, tr.value > 0 ? tr.value : (p.percent ?? 0.22)));
@@ -1452,7 +1451,6 @@
           c.lineWidth = 2;
           c.stroke();
 
-          // Battery terminal nub
           roundRectPath(c, ax + w + 4, -18, 10, 36, 4);
           c.fillStyle = "rgba(255, 255, 255, 0.28)";
           c.fill();
@@ -1474,7 +1472,6 @@
           break;
         }
 
-        // APPLE / LINEAR BENTO GLASS EDITORIAL CARD
         case "card": {
           const w = p.w || 360, h = p.h || 180, r = p.radius ?? 16;
           const ax = p.anchor === "tl" ? 0 : -w / 2;
@@ -2113,7 +2110,6 @@
         ctx.drawImage(getCachedVignette(W, H), 0, 0);
       }
 
-      // Optional 2.39:1 Cinema Widescreen Letterbox Bars
       if (document.getElementById("chk-letterbox")?.checked && W > H) {
         const barH = Math.round(H * 0.085);
         ctx.fillStyle = "#030407";
@@ -2154,7 +2150,363 @@
     }
 
     // =========================================================================
-    // 9. MULTI-CHAPTER QUEUE, ASSET CHECKLIST & LOCAL AUDIO UPLOADERS
+    // 9. MINDDECODE SIGNATURE INTRO GENERATOR (AUTO-ADAPTS TO 16:9 & 9:16)
+    // =========================================================================
+    function buildMindDecodeSignatureIntro(W = 1280, H = 720) {
+      const isPortrait = H > W;
+      const cx1 = W * 0.5, cx2 = W * 1.5, cx3 = W * 2.5;
+      const cy = H * 0.5;
+      const sc = isPortrait ? 0.80 : 1.0;
+
+      return {
+        project: {
+          title: "MindDecode_Signature_Intro_11s",
+          width: W,
+          height: H,
+          fps: 30,
+          duration: 11.0,
+          background: "#05060A",
+          vignette: true,
+          filmGrain: true,
+          whipBlur: true,
+          hudFrame: true
+        },
+        assets: [],
+        camera: {
+          x: [
+            { t: 0.0, v: 0 },
+            { t: 3.2, v: 0 },
+            { t: 3.75, v: W, ease: "easeInOutExpo" },
+            { t: 7.5, v: W },
+            { t: 8.05, v: W * 2, ease: "easeInOutExpo" },
+            { t: 11.0, v: W * 2 }
+          ],
+          y: [{ t: 0, v: 0 }],
+          zoom: [
+            { t: 0.0, v: 1.08 },
+            { t: 0.45, v: 1.0, ease: "easeOutQuart" },
+            { t: 3.0, v: 1.04, ease: "linear" },
+            { t: 3.45, v: 0.93, ease: "easeInOutCubic" },
+            { t: 3.9, v: 1.0, ease: "editorial" },
+            { t: 7.3, v: 1.05, ease: "linear" },
+            { t: 7.75, v: 0.93, ease: "easeInOutCubic" },
+            { t: 8.2, v: 1.0, ease: "editorial" },
+            { t: 10.4, v: 1.06, ease: "easeInOutCubic" },
+            { t: 11.0, v: 1.14, ease: "easeInExpo" }
+          ],
+          shake: [
+            { t: 0.0, v: 0 },
+            { t: 0.16, v: 6.5, ease: "step" },
+            { t: 0.52, v: 0, ease: "easeOutQuart" },
+            { t: 3.85, v: 0 },
+            { t: 3.92, v: 5.5, ease: "step" },
+            { t: 4.28, v: 0, ease: "easeOutQuart" },
+            { t: 8.15, v: 0 },
+            { t: 8.22, v: 6.2, ease: "step" },
+            { t: 8.60, v: 0, ease: "easeOutQuart" }
+          ]
+        },
+        sfx: [
+          { t: 0.15, type: "braam" },
+          { t: 0.18, type: "bass_drop" },
+          { t: 1.55, type: "heartbeat" },
+          { t: 3.25, type: "whip" },
+          { t: 3.90, type: "hit" },
+          { t: 5.30, type: "sonar_ping" },
+          { t: 6.30, type: "riser" },
+          { t: 7.55, type: "whip" },
+          { t: 8.20, type: "bass_drop" },
+          { t: 9.80, type: "chime" },
+          { t: 10.45, type: "reverse_cymbal" }
+        ],
+        layers: [
+          {
+            id: "sig_bg1",
+            type: "bg_layer",
+            start: 0.0,
+            end: 3.9,
+            zIndex: -10,
+            screenSpace: true,
+            keyframes: { opacity: [{ t: 0, v: 1 }, { t: 3.2, v: 1 }, { t: 3.8, v: 0 }] },
+            props: { style: "studio_3d", baseColor: "#060810", accentColor: "#E5B94C", accentColor2: "#E11D48", watermark: "CINEMA", watermarkSize: Math.round(235 * sc), lockColors: true }
+          },
+          {
+            id: "sig_bg2",
+            type: "bg_layer",
+            start: 3.2,
+            end: 8.2,
+            zIndex: -9,
+            screenSpace: true,
+            keyframes: { opacity: [{ t: 0, v: 0 }, { t: 0.55, v: 1 }, { t: 4.3, v: 1 }, { t: 4.9, v: 0 }] },
+            props: { style: "radial_radar", baseColor: "#070B16", accentColor: "#E5B94C", accentColor2: "#38BDF8", watermark: "100% VOL", watermarkSize: Math.round(205 * sc), lockColors: true }
+          },
+          {
+            id: "sig_bg3",
+            type: "bg_layer",
+            start: 7.5,
+            end: 11.0,
+            zIndex: -8,
+            screenSpace: true,
+            keyframes: { opacity: [{ t: 0, v: 0 }, { t: 0.55, v: 1 }] },
+            props: { style: "studio_3d", baseColor: "#060D14", accentColor: "#E5B94C", accentColor2: "#10B981", watermark: "DECODE", watermarkSize: Math.round(235 * sc), lockColors: true }
+          },
+          {
+            id: "sig_dust",
+            type: "particles",
+            start: 0.0,
+            end: 11.0,
+            zIndex: -1,
+            screenSpace: true,
+            props: { count: 48, color: "229, 185, 76", speed: 0.85, sizeScale: 1.15 }
+          },
+
+          // STAGE 1 (0.0s - 3.4s): VOICELESS CINEMA HOOK
+          {
+            id: "s1_eyebrow",
+            type: "text",
+            start: 0.15,
+            end: 3.4,
+            zIndex: 6,
+            keyframes: { x: cx1, y: 78, progress: [{ t: 0, v: 0 }, { t: 0.4, v: 1 }] },
+            props: { text: "MINDDECODE SIGNATURE  ·  VOICELESS CINEMA", size: 13, weight: 800, mono: true, color: "#E5B94C", reveal: "blur_up" }
+          },
+          {
+            id: "s1_slam",
+            type: "word_slam",
+            start: 0.16,
+            end: 3.4,
+            zIndex: 9,
+            beatReactive: true,
+            keyframes: {
+              x: cx1,
+              y: cy - 28,
+              opacity: [{ t: 0, v: 1 }, { t: 2.9, v: 1 }, { t: 3.3, v: 0 }]
+            },
+            props: {
+              kicker: "NO VOICEOVER  ·  100% SENSORY IMMERSION",
+              text: "NO VOICE. PURE CINEMA.",
+              sub: "Your brain will read, feel & hear every frame.",
+              size: Math.round(62 * sc),
+              color: "#F4F4F6",
+              accentColor: "#E5B94C"
+            }
+          },
+          {
+            id: "s1_wf",
+            type: "waveform",
+            start: 0.2,
+            end: 3.4,
+            zIndex: 8,
+            keyframes: { x: cx1, y: cy + Math.round(185 * sc) },
+            props: { w: Math.round(440 * sc), h: 42, bars: 32, color: "#E5B94C" }
+          },
+
+          {
+            id: "flash_1",
+            type: "chroma_flash",
+            start: 3.25,
+            end: 3.85,
+            zIndex: 19,
+            screenSpace: true,
+            keyframes: { progress: [{ t: 0, v: 0 }, { t: 0.6, v: 1 }] },
+            props: { shift: 26 }
+          },
+
+          // STAGE 2 (3.7s - 7.7s): HEADPHONES + 100% VOLUME THEATER PROTOCOL
+          {
+            id: "s2_eyebrow",
+            type: "text",
+            start: 3.7,
+            end: 7.7,
+            zIndex: 6,
+            keyframes: { x: cx2, y: 76, progress: [{ t: 0, v: 0 }, { t: 0.4, v: 1 }] },
+            props: { text: "THEATER ACOUSTIC PROTOCOL  ·  DO NOT SKIP", size: 13, weight: 800, mono: true, color: "#38BDF8", reveal: "blur_up" }
+          },
+          {
+            id: "s2_card",
+            type: "card",
+            start: 3.85,
+            end: 7.7,
+            zIndex: 7,
+            beatReactive: true,
+            keyframes: {
+              x: isPortrait ? cx2 : cx2 - 145,
+              y: [{ t: 0, v: cy + 35 }, { t: 0.4, v: isPortrait ? cy - 65 : cy + 5, ease: "editorial" }],
+              opacity: [{ t: 0, v: 0 }, { t: 0.25, v: 1 }]
+            },
+            props: { w: isPortrait ? 610 : 630, h: isPortrait ? 330 : 345, radius: 20, topAccent: "#E5B94C", badge: "● MANDATORY FOR FULL CINEMA HALL VIBE", shimmer: true }
+          },
+          {
+            id: "s2_waves",
+            type: "sound_waves",
+            start: 3.95,
+            end: 7.7,
+            zIndex: 8,
+            keyframes: { x: isPortrait ? cx2 : cx2 - 145, y: isPortrait ? cy - 125 : cy - 55 },
+            props: { maxR: Math.round(165 * sc), rings: 4, color: "#E5B94C", speed: 0.85 }
+          },
+          {
+            id: "s2_headphone_svg",
+            type: "svg_path",
+            start: 4.0,
+            end: 7.7,
+            zIndex: 9,
+            beatReactive: true,
+            keyframes: {
+              x: isPortrait ? cx2 : cx2 - 145,
+              y: isPortrait ? cy - 125 : cy - 55,
+              progress: [{ t: 0, v: 0 }, { t: 0.75, v: 1, ease: "easeOutQuart" }]
+            },
+            props: {
+              d: "M3 18v-6a9 9 0 0 1 18 0v6M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z",
+              viewBoxSize: 24,
+              size: Math.round(86 * sc),
+              color: "#E5B94C",
+              glow: true,
+              lineWidth: 2.2,
+              pathLength: 160
+            }
+          },
+          {
+            id: "s2_hp_title",
+            type: "text",
+            start: 4.1,
+            end: 7.7,
+            zIndex: 9,
+            keyframes: { x: isPortrait ? cx2 : cx2 - 145, y: isPortrait ? cy - 15 : cy + 52, progress: [{ t: 0, v: 0 }, { t: 0.4, v: 1 }] },
+            props: { text: "Put On Headphones · 100% Volume", size: Math.round(33 * sc), weight: 800, serif: true, color: "#F4F4F6", reveal: "blur_up" }
+          },
+          {
+            id: "s2_hp_sub",
+            type: "text",
+            start: 4.3,
+            end: 7.7,
+            zIndex: 9,
+            keyframes: { x: isPortrait ? cx2 : cx2 - 145, y: isPortrait ? cy + 38 : cy + 105 },
+            props: { text: "FEEL THE SUB-BASS & FOLEY LIKE A MOVIE THEATER", size: Math.round(13 * sc), weight: 800, mono: true, color: "#6EE7B7" }
+          },
+          {
+            id: "s2_ring",
+            type: "stat_ring",
+            start: 4.15,
+            end: 7.7,
+            zIndex: 8,
+            keyframes: {
+              x: isPortrait ? cx2 : cx2 + 355,
+              y: isPortrait ? cy + 255 : cy + 5,
+              progress: [{ t: 0, v: 0 }, { t: 1.6, v: 1 }]
+            },
+            props: { r: Math.round(104 * sc), lineWidth: 13, percent: 1.0, labelValue: "100%", sub: "VOLUME", color: "#E5B94C" }
+          },
+          {
+            id: "s2_pin",
+            type: "callout_pin",
+            start: 5.25,
+            end: 7.7,
+            zIndex: 11,
+            keyframes: {
+              x: isPortrait ? cx2 + 75 : cx2 + 355,
+              y: isPortrait ? cy + 170 : cy - 100,
+              progress: [{ t: 0, v: 0 }, { t: 0.75, v: 1 }]
+            },
+            props: { dx: -52, dy: -52, text: "360° FOLEY & SUB-BASS", color: "#38BDF8" }
+          },
+
+          {
+            id: "flash_2",
+            type: "chroma_flash",
+            start: 7.55,
+            end: 8.15,
+            zIndex: 19,
+            screenSpace: true,
+            keyframes: { progress: [{ t: 0, v: 0 }, { t: 0.6, v: 1 }] },
+            props: { shift: 26 }
+          },
+
+          // STAGE 3 (8.0s - 11.0s): NEURAL LOCK & BRAND STAMP
+          {
+            id: "s3_eyebrow",
+            type: "text",
+            start: 8.0,
+            end: 11.0,
+            zIndex: 6,
+            keyframes: { x: cx3, y: 78, progress: [{ t: 0, v: 0 }, { t: 0.35, v: 1 }] },
+            props: { text: "SENSORY FOCUS LOCKED  ·  @MINDDECODEIN", size: 13, weight: 800, mono: true, color: "#10B981", reveal: "blur_up" }
+          },
+          {
+            id: "s3_synapse",
+            type: "synapse_net",
+            start: 8.15,
+            end: 11.0,
+            zIndex: 8,
+            keyframes: {
+              x: cx3,
+              y: cy - Math.round(72 * sc),
+              progress: [{ t: 0, v: 0 }, { t: 1.5, v: 1 }]
+            },
+            props: {
+              w: Math.round(760 * sc),
+              h: Math.round(170 * sc),
+              n1: "HEADPHONES ON",
+              n2: "FOLEY SYNC",
+              n3: "DEEP FOCUS",
+              n4: "LOCKED IN",
+              color: "#E5B94C",
+              color2: "#10B981"
+            }
+          },
+          {
+            id: "s3_brand_slam",
+            type: "word_slam",
+            start: 8.75,
+            end: 11.0,
+            zIndex: 10,
+            beatReactive: true,
+            keyframes: { x: cx3, y: cy + Math.round(125 * sc) },
+            props: {
+              kicker: "DECODING HUMAN PSYCHOLOGY",
+              text: "MINDDECODE",
+              sub: "Watch till the very end — every second counts.",
+              size: Math.round(58 * sc),
+              color: "#E5B94C",
+              accentColor: "#10B981"
+            }
+          },
+
+          {
+            id: "hud_bg",
+            type: "card",
+            start: 0.0,
+            end: 11.0,
+            zIndex: 20,
+            screenSpace: true,
+            keyframes: { x: cx1, y: 10 },
+            props: { w: W - 80, h: 2.5, radius: 2, fill: "rgba(255,255,255,0.08)", stroke: "transparent", shadow: false, shimmer: false }
+          },
+          {
+            id: "hud_fill",
+            type: "highlighter",
+            start: 0.0,
+            end: 11.0,
+            zIndex: 21,
+            screenSpace: true,
+            keyframes: { x: 40, y: 10, progress: [{ t: 0, v: 0 }, { t: 11.0, v: 1, ease: "linear" }] },
+            props: { w: W - 80, h: 2.5, radius: 2, color: "#E5B94C" }
+          }
+        ]
+      };
+    }
+
+    function loadSignatureIntroPreview() {
+      const W = blueprint?.project?.width || 1280;
+      const H = blueprint?.project?.height || 720;
+      const sig = buildMindDecodeSignatureIntro(W, H);
+      document.getElementById("json-editor").value = JSON.stringify(sig, null, 2);
+      applyJsonFromEditor();
+    }
+
+    // =========================================================================
+    // 10. MULTI-CHAPTER QUEUE, ASSET CHECKLIST & LOCAL AUDIO UPLOADERS
     // =========================================================================
     function addCurrentToQueue() {
       applyJsonFromEditor();
@@ -2190,7 +2542,7 @@
       }
       const totalSec = chapterQueue.reduce((a, b) => a + b.duration, 0);
       const mins = Math.floor(totalSec / 60), secs = Math.round(totalSec % 60);
-      sum.textContent = `${chapterQueue.length} Chapters • Total ${mins}m ${secs}s`;
+      sum.textContent = `${chapterQueue.length} Chapters • Total ${mins}m ${secs}s (+11s Auto-Signature)`;
       list.innerHTML = chapterQueue.map((ch, idx) => `
         <div class="queue-item">
           <div><strong>PART ${idx + 1}</strong> &nbsp; ${ch.title} <span style="color:var(--muted);">(${ch.duration}s)</span></div>
@@ -2265,7 +2617,7 @@
       customBgmFile = null;
       customBgmBuffer = null;
       document.getElementById("inp-local-bgm").value = "";
-      document.getElementById("bgm-status").textContent = "Built-in 3-Stage Dynamic Cinema Score Active";
+      document.getElementById("bgm-status").textContent = "Built-in Soft Dark Analog Cinema Score Active";
       document.getElementById("btn-clear-bgm").style.display = "none";
     }
 
@@ -2286,7 +2638,7 @@
     }
 
     // =========================================================================
-    // 10. LIVE PREVIEW PLAYBACK WITH REAL-TIME AUTO-FOLEY SOUND
+    // 11. LIVE PREVIEW PLAYBACK WITH REAL-TIME AUTO-FOLEY SOUND
     // =========================================================================
     let liveSoundSchedule = [];
 
@@ -2353,7 +2705,7 @@
     function onScrub(val) { stopPlay(); currentTime = parseFloat(val) || 0; firedEvents.clear(); renderFrame(currentTime, false); }
 
     // =========================================================================
-    // 11. HARDWARE WEBCODECS H.264 DIRECT MP4 EXPORTER (100% CLIENT GPU)
+    // 12. HARDWARE WEBCODECS H.264 DIRECT MP4 EXPORTER (WITH AUTO-SIGNATURE)
     // =========================================================================
     function cancelExport() {
       exportCancelled = true;
@@ -2430,9 +2782,19 @@
       try {
         if (document.fonts && document.fonts.ready) await document.fonts.ready;
 
-        const activeChapters = chapterQueue.length
+        let activeChapters = chapterQueue.length
           ? chapterQueue.map(c => c.data)
           : [blueprint];
+
+        const W = activeChapters[0].project?.width || 1280;
+        const H = activeChapters[0].project?.height || 720;
+
+        // Auto-Prepend MindDecode 11s Signature Intro if enabled & not already the signature clip
+        const autoSig = document.getElementById("chk-auto-signature")?.checked;
+        const alreadySig = activeChapters[0].project?.title === "MindDecode_Signature_Intro_11s";
+        if (autoSig && !alreadySig) {
+          activeChapters = [buildMindDecodeSignatureIntro(W, H), ...activeChapters];
+        }
 
         let offset = 0;
         const segments = activeChapters.map(ch => {
@@ -2443,18 +2805,14 @@
         });
         const totalDuration = offset;
 
-        const W = activeChapters[0].project?.width || 1280;
-        const H = activeChapters[0].project?.height || 720;
         const fps = parseInt(document.getElementById("exp-fps").value, 10) || 30;
         const bitrate = parseInt(document.getElementById("exp-quality").value, 10) || 7000000;
 
-        // 1. Render Hollywood Foley + 3-Stage Dynamic Cinema Score Offline (Instant)
-        document.getElementById("status-txt").textContent = "🎛 Mastering Auto-Foley Sound Design + Dynamic Cinema Score...";
+        document.getElementById("status-txt").textContent = "🎛 Mastering Auto-Foley Sound Design + Subtle Cinema Score...";
         document.getElementById("prog-fill").style.width = "14%";
         const mixedAudio = await renderStitchedAudioOffline({ segments, totalDuration });
         if (exportCancelled) throw new Error("Export cancelled by user.");
 
-        // 2. Setup Hardware H.264 MP4 Muxer
         const muxer = new Mp4Muxer.Muxer({
           target: new Mp4Muxer.ArrayBufferTarget(),
           video: { codec: "avc", width: W, height: H },
@@ -2481,14 +2839,12 @@
           bitrate: 192000
         });
 
-        // 3. Encode AAC Audio Track
         document.getElementById("status-txt").textContent = "🔊 Encoding AAC Studio Sound Track...";
         document.getElementById("prog-fill").style.width = "20%";
         await encodeAudioBufferToAAC(mixedAudio, audioEncoder);
         await audioEncoder.flush();
         if (encoderErr) throw encoderErr;
 
-        // 4. Frame-by-Frame Hardware GPU H.264 Video Encoding
         const totalFrames = Math.ceil(totalDuration * fps);
         const frameDurUs = Math.round(1_000_000 / fps);
 
@@ -2537,7 +2893,7 @@
         if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
         lastBlobUrl = URL.createObjectURL(mp4Blob);
 
-        const slug = (document.getElementById("proj-title").value.trim() || "MindDecode_v34")
+        const slug = (document.getElementById("proj-title").value.trim() || "MindDecode_v35")
           .replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 44);
         const fname = `${slug}.mp4`;
         const mb = (mp4Blob.size / (1024 * 1024)).toFixed(2);
@@ -2549,7 +2905,7 @@
 
         document.getElementById("prog-fill").style.width = "100%";
         document.getElementById("status-txt").textContent =
-          `✅ DONE in ${tookSec}s! ${fname} (${mb} MB • ${totalDuration.toFixed(1)}s • 0% Lag • YouTube Ready)`;
+          `✅ DONE in ${tookSec}s! ${fname} (${mb} MB • ${totalDuration.toFixed(1)}s • Signature Intro Included)`;
         document.getElementById("export-result").innerHTML = `
           <a class="btn btn-export" style="margin-top:10px;" href="${lastBlobUrl}" download="${fname}">⬇ Download MP4 Again (${mb} MB)</a>
           <video src="${lastBlobUrl}" controls playsinline></video>
@@ -2567,7 +2923,7 @@
     }
 
     // =========================================================================
-    // 12. JSON PARSER, HARDWARE CHECK & v34 SILENT CINEMA DEMO
+    // 13. JSON PARSER, HARDWARE CHECK & DEFAULT DEMO
     // =========================================================================
     function applyJsonFromEditor() {
       const err = document.getElementById("json-err");
@@ -2576,7 +2932,9 @@
         const parsed = JSON.parse(document.getElementById("json-editor").value);
         if (!parsed.project || !Array.isArray(parsed.layers)) throw new Error("JSON must have 'project' & 'layers'.");
         blueprint = parsed;
-        if (parsed.project.title && !chapterQueue.length) document.getElementById("proj-title").value = parsed.project.title;
+        if (parsed.project.title && !chapterQueue.length && parsed.project.title !== "MindDecode_Signature_Intro_11s") {
+          document.getElementById("proj-title").value = parsed.project.title;
+        }
         buildAssetChecklist();
         rebuildLiveSoundSchedule();
         restartPreview();
@@ -2604,7 +2962,7 @@
     }
 
     const DEMO_BLUEPRINT = {
-      project: { title: "MindDecode_v34_SilentCinema", width: 1280, height: 720, fps: 30, duration: 14.0, background: "#060810", vignette: true, filmGrain: true, whipBlur: true, hudFrame: true },
+      project: { title: "MindDecode_v35_SilentCinema", width: 1280, height: 720, fps: 30, duration: 14.0, background: "#060810", vignette: true, filmGrain: true, whipBlur: true, hudFrame: true },
       assets: [],
       camera: {
         x: [{ t: 0, v: 0 }, { t: 6.7, v: 0 }, { t: 7.3, v: 1280, ease: "easeInOutExpo" }, { t: 14.0, v: 1280 }],
@@ -2638,7 +2996,7 @@
     }
 
     checkClientHardware();
-    loadDefaultDemo();
+    loadSignatureIntroPreview();
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => renderFrame(currentTime, isPlaying));
     }
