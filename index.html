@@ -1351,42 +1351,53 @@
           }
           break;
         }
-
         case "word_slam": {
           const u = Math.max(0, Math.min(1, localT / (p.slamDur || 0.26)));
           const slamScale = 1.65 - 0.65 * EASINGS.easeOutQuart(u);
           const col = p.color || "#F4F4F6";
           const accent = p.accentColor || "#E5B94C";
+          const safeW = p.maxWidth || (W - 72);
+          let sz = p.size || 68;
+          if (W < H && sz > 44) sz = Math.round(sz * 0.72);
 
           c.save();
           c.scale(slamScale, slamScale);
           c.globalAlpha *= Math.min(1, u * 2.2);
 
+          c.font = `${p.serif ? "italic " : ""}800 ${sz}px ${p.serif ? FONT_SERIF : FONT_SANS}`;
+          const mainLines = wrapText(c, String(p.text || "IMPACT"), safeW);
+          const lh = sz * 1.16;
+          const blockH = mainLines.length * lh;
+
           if (p.kicker) {
             c.fillStyle = accent;
-            c.font = `800 13px ${FONT_MONO}`;
+            c.font = `800 ${W < H ? 11 : 13}px ${FONT_MONO}`;
             c.textAlign = "center";
             c.textBaseline = "middle";
-            c.fillText(String(p.kicker).toUpperCase(), 0, -(p.size || 68) * 0.85);
+            c.fillText(String(p.kicker).toUpperCase(), 0, -(blockH * 0.5) - sz * 0.55);
           }
 
           c.shadowColor = hexToRgba(accent, 0.35);
           c.shadowBlur = 24;
           c.fillStyle = col;
-          c.font = `${p.serif ? "italic " : ""}800 ${p.size || 68}px ${p.serif ? FONT_SERIF : FONT_SANS}`;
+          c.font = `${p.serif ? "italic " : ""}800 ${sz}px ${p.serif ? FONT_SERIF : FONT_SANS}`;
           c.textAlign = "center";
           c.textBaseline = "middle";
-          c.fillText(String(p.text || "IMPACT"), 0, 0);
+          const startY = -((mainLines.length - 1) * lh) / 2;
+          mainLines.forEach((ln, li) => c.fillText(ln, 0, startY + li * lh));
 
           if (p.sub) {
             c.shadowBlur = 0;
+            const subSz = W < H ? 16 : 20;
             c.fillStyle = "#94A3B8";
-            c.font = `600 20px ${FONT_SANS}`;
-            c.fillText(String(p.sub), 0, (p.size || 68) * 0.78);
+            c.font = `600 ${subSz}px ${FONT_SANS}`;
+            const subLines = wrapText(c, String(p.sub), safeW);
+            subLines.forEach((sl, si) => c.fillText(sl, 0, (blockH * 0.5) + sz * 0.52 + si * (subSz * 1.28)));
           }
           c.restore();
           break;
         }
+
 
         case "synapse_net": {
           const w = p.w || 520, h = p.h || 280;
@@ -1655,8 +1666,9 @@
 
           let txt = String(p.text || "");
           if (p.reveal === "typewriter") txt = txt.slice(0, Math.floor(txt.length * Math.max(0, Math.min(1, tr.progress))));
+          const effectiveMaxW = p.maxWidth || (W - 72);
+          const lines = wrapText(c, txt, effectiveMaxW);
 
-          const lines = p.maxWidth ? wrapText(c, txt, p.maxWidth) : [txt];
           const lh = p.lineHeight || size * 1.28, totalH = lines.length * lh;
 
           const isMaskOrBlur = p.reveal === "mask_up" || p.reveal === "blur_up";
@@ -1869,7 +1881,8 @@
         }
 
         case "bar_chart": {
-          const w = p.w || 580, h = p.h || 250, items = p.bars || [];
+          const w = Math.min(p.w || 580, W - 80), h = p.h || 250, items = p.bars || [];
+
           const prog = Math.max(0, Math.min(1, tr.progress)), x0 = -w / 2, y0 = -h / 2, gap = 28;
           const barW = (w - gap * (items.length - 1)) / Math.max(1, items.length);
           c.strokeStyle = "rgba(255,255,255,0.14)"; c.lineWidth = 1.2;
@@ -1909,7 +1922,8 @@
         }
 
         case "checklist": {
-          const items = p.items || [], w = p.w || 480, rowH = p.rowH || 62, h = items.length * rowH + 34;
+          const items = p.items || [], w = Math.min(p.w || 480, W - 64), rowH = p.rowH || 62, h = items.length * rowH + 34;
+
           const ax = -w / 2, ay = -h / 2;
           const activeIdx = tr.activeIndex >= 0 ? Math.floor(tr.activeIndex) : Math.floor(tr.progress * items.length);
           const hlColor = p.highlightColor || "#E5B94C";
@@ -2151,12 +2165,12 @@
 
     // =========================================================================
     // 9. MINDDECODE SIGNATURE INTRO GENERATOR (AUTO-ADAPTS TO 16:9 & 9:16)
-    // =========================================================================
+    // =========================================================================  
     function buildMindDecodeSignatureIntro(W = 1280, H = 720) {
       const isPortrait = H > W;
       const cx1 = W * 0.5, cx2 = W * 1.5, cx3 = W * 2.5;
       const cy = H * 0.5;
-      const sc = isPortrait ? 0.80 : 1.0;
+      const sc = isPortrait ? 0.66 : 1.0;
 
       return {
         project: {
@@ -2228,7 +2242,7 @@
             zIndex: -10,
             screenSpace: true,
             keyframes: { opacity: [{ t: 0, v: 1 }, { t: 3.2, v: 1 }, { t: 3.8, v: 0 }] },
-            props: { style: "studio_3d", baseColor: "#060810", accentColor: "#E5B94C", accentColor2: "#E11D48", watermark: "CINEMA", watermarkSize: Math.round(235 * sc), lockColors: true }
+            props: { style: "studio_3d", baseColor: "#060810", accentColor: "#E5B94C", accentColor2: "#E11D48", watermark: "CINEMA", watermarkSize: Math.round(210 * sc), lockColors: true }
           },
           {
             id: "sig_bg2",
@@ -2238,7 +2252,7 @@
             zIndex: -9,
             screenSpace: true,
             keyframes: { opacity: [{ t: 0, v: 0 }, { t: 0.55, v: 1 }, { t: 4.3, v: 1 }, { t: 4.9, v: 0 }] },
-            props: { style: "radial_radar", baseColor: "#070B16", accentColor: "#E5B94C", accentColor2: "#38BDF8", watermark: "100% VOL", watermarkSize: Math.round(205 * sc), lockColors: true }
+            props: { style: "radial_radar", baseColor: "#070B16", accentColor: "#E5B94C", accentColor2: "#38BDF8", watermark: "100% VOL", watermarkSize: Math.round(180 * sc), lockColors: true }
           },
           {
             id: "sig_bg3",
@@ -2248,7 +2262,7 @@
             zIndex: -8,
             screenSpace: true,
             keyframes: { opacity: [{ t: 0, v: 0 }, { t: 0.55, v: 1 }] },
-            props: { style: "studio_3d", baseColor: "#060D14", accentColor: "#E5B94C", accentColor2: "#10B981", watermark: "DECODE", watermarkSize: Math.round(235 * sc), lockColors: true }
+            props: { style: "studio_3d", baseColor: "#060D14", accentColor: "#E5B94C", accentColor2: "#10B981", watermark: "DECODE", watermarkSize: Math.round(210 * sc), lockColors: true }
           },
           {
             id: "sig_dust",
@@ -2260,15 +2274,14 @@
             props: { count: 48, color: "229, 185, 76", speed: 0.85, sizeScale: 1.15 }
           },
 
-          // STAGE 1 (0.0s - 3.4s): VOICELESS CINEMA HOOK
           {
             id: "s1_eyebrow",
             type: "text",
             start: 0.15,
             end: 3.4,
             zIndex: 6,
-            keyframes: { x: cx1, y: 78, progress: [{ t: 0, v: 0 }, { t: 0.4, v: 1 }] },
-            props: { text: "MINDDECODE SIGNATURE  ·  VOICELESS CINEMA", size: 13, weight: 800, mono: true, color: "#E5B94C", reveal: "blur_up" }
+            keyframes: { x: cx1, y: isPortrait ? 140 : 78, progress: [{ t: 0, v: 0 }, { t: 0.4, v: 1 }] },
+            props: { text: "MINDDECODE  ·  VOICELESS CINEMA", size: 12, weight: 800, mono: true, color: "#E5B94C", reveal: "blur_up" }
           },
           {
             id: "s1_slam",
@@ -2279,14 +2292,14 @@
             beatReactive: true,
             keyframes: {
               x: cx1,
-              y: cy - 28,
+              y: cy - 35,
               opacity: [{ t: 0, v: 1 }, { t: 2.9, v: 1 }, { t: 3.3, v: 0 }]
             },
             props: {
-              kicker: "NO VOICEOVER  ·  100% SENSORY IMMERSION",
-              text: "NO VOICE. PURE CINEMA.",
-              sub: "Your brain will read, feel & hear every frame.",
-              size: Math.round(62 * sc),
+              kicker: "NO VOICEOVER  ·  100% SENSORY",
+              text: "NO VOICE.\nPURE CINEMA.",
+              sub: "Let your brain feel & hear every frame.",
+              size: isPortrait ? 56 : 62,
               color: "#F4F4F6",
               accentColor: "#E5B94C"
             }
@@ -2297,8 +2310,8 @@
             start: 0.2,
             end: 3.4,
             zIndex: 8,
-            keyframes: { x: cx1, y: cy + Math.round(185 * sc) },
-            props: { w: Math.round(440 * sc), h: 42, bars: 32, color: "#E5B94C" }
+            keyframes: { x: cx1, y: cy + (isPortrait ? 210 : 185) },
+            props: { w: isPortrait ? 340 : 440, h: 42, bars: 28, color: "#E5B94C" }
           },
 
           {
@@ -2312,15 +2325,14 @@
             props: { shift: 26 }
           },
 
-          // STAGE 2 (3.7s - 7.7s): HEADPHONES + 100% VOLUME THEATER PROTOCOL
           {
             id: "s2_eyebrow",
             type: "text",
             start: 3.7,
             end: 7.7,
             zIndex: 6,
-            keyframes: { x: cx2, y: 76, progress: [{ t: 0, v: 0 }, { t: 0.4, v: 1 }] },
-            props: { text: "THEATER ACOUSTIC PROTOCOL  ·  DO NOT SKIP", size: 13, weight: 800, mono: true, color: "#38BDF8", reveal: "blur_up" }
+            keyframes: { x: cx2, y: isPortrait ? 140 : 76, progress: [{ t: 0, v: 0 }, { t: 0.4, v: 1 }] },
+            props: { text: "THEATER ACOUSTIC PROTOCOL", size: 12, weight: 800, mono: true, color: "#38BDF8", reveal: "blur_up" }
           },
           {
             id: "s2_card",
@@ -2331,10 +2343,10 @@
             beatReactive: true,
             keyframes: {
               x: isPortrait ? cx2 : cx2 - 145,
-              y: [{ t: 0, v: cy + 35 }, { t: 0.4, v: isPortrait ? cy - 65 : cy + 5, ease: "editorial" }],
+              y: [{ t: 0, v: cy + 35 }, { t: 0.4, v: isPortrait ? cy - 85 : cy + 5, ease: "editorial" }],
               opacity: [{ t: 0, v: 0 }, { t: 0.25, v: 1 }]
             },
-            props: { w: isPortrait ? 610 : 630, h: isPortrait ? 330 : 345, radius: 20, topAccent: "#E5B94C", badge: "● MANDATORY FOR FULL CINEMA HALL VIBE", shimmer: true }
+            props: { w: isPortrait ? 600 : 630, h: isPortrait ? 340 : 345, radius: 20, topAccent: "#E5B94C", badge: "● FULL CINEMA HALL VIBE", shimmer: true }
           },
           {
             id: "s2_waves",
@@ -2342,8 +2354,8 @@
             start: 3.95,
             end: 7.7,
             zIndex: 8,
-            keyframes: { x: isPortrait ? cx2 : cx2 - 145, y: isPortrait ? cy - 125 : cy - 55 },
-            props: { maxR: Math.round(165 * sc), rings: 4, color: "#E5B94C", speed: 0.85 }
+            keyframes: { x: isPortrait ? cx2 : cx2 - 145, y: isPortrait ? cy - 140 : cy - 55 },
+            props: { maxR: isPortrait ? 120 : 165, rings: 4, color: "#E5B94C", speed: 0.85 }
           },
           {
             id: "s2_headphone_svg",
@@ -2354,13 +2366,13 @@
             beatReactive: true,
             keyframes: {
               x: isPortrait ? cx2 : cx2 - 145,
-              y: isPortrait ? cy - 125 : cy - 55,
+              y: isPortrait ? cy - 140 : cy - 55,
               progress: [{ t: 0, v: 0 }, { t: 0.75, v: 1, ease: "easeOutQuart" }]
             },
             props: {
               d: "M3 18v-6a9 9 0 0 1 18 0v6M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z",
               viewBoxSize: 24,
-              size: Math.round(86 * sc),
+              size: isPortrait ? 68 : 86,
               color: "#E5B94C",
               glow: true,
               lineWidth: 2.2,
@@ -2373,8 +2385,8 @@
             start: 4.1,
             end: 7.7,
             zIndex: 9,
-            keyframes: { x: isPortrait ? cx2 : cx2 - 145, y: isPortrait ? cy - 15 : cy + 52, progress: [{ t: 0, v: 0 }, { t: 0.4, v: 1 }] },
-            props: { text: "Put On Headphones · 100% Volume", size: Math.round(33 * sc), weight: 800, serif: true, color: "#F4F4F6", reveal: "blur_up" }
+            keyframes: { x: isPortrait ? cx2 : cx2 - 145, y: isPortrait ? cy - 25 : cy + 52, progress: [{ t: 0, v: 0 }, { t: 0.4, v: 1 }] },
+            props: { text: "Use Headphones · 100% Vol", size: isPortrait ? 28 : 33, weight: 800, serif: true, color: "#F4F4F6", reveal: "blur_up", maxWidth: isPortrait ? 540 : 580 }
           },
           {
             id: "s2_hp_sub",
@@ -2382,8 +2394,8 @@
             start: 4.3,
             end: 7.7,
             zIndex: 9,
-            keyframes: { x: isPortrait ? cx2 : cx2 - 145, y: isPortrait ? cy + 38 : cy + 105 },
-            props: { text: "FEEL THE SUB-BASS & FOLEY LIKE A MOVIE THEATER", size: Math.round(13 * sc), weight: 800, mono: true, color: "#6EE7B7" }
+            keyframes: { x: isPortrait ? cx2 : cx2 - 145, y: isPortrait ? cy + 32 : cy + 105 },
+            props: { text: "FEEL SUB-BASS & FOLEY LIKE A THEATER", size: isPortrait ? 11 : 13, weight: 800, mono: true, color: "#6EE7B7", maxWidth: isPortrait ? 540 : 580 }
           },
           {
             id: "s2_ring",
@@ -2393,10 +2405,10 @@
             zIndex: 8,
             keyframes: {
               x: isPortrait ? cx2 : cx2 + 355,
-              y: isPortrait ? cy + 255 : cy + 5,
+              y: isPortrait ? cy + 250 : cy + 5,
               progress: [{ t: 0, v: 0 }, { t: 1.6, v: 1 }]
             },
-            props: { r: Math.round(104 * sc), lineWidth: 13, percent: 1.0, labelValue: "100%", sub: "VOLUME", color: "#E5B94C" }
+            props: { r: isPortrait ? 86 : 104, lineWidth: 12, percent: 1.0, labelValue: "100%", sub: "VOLUME", color: "#E5B94C" }
           },
           {
             id: "s2_pin",
@@ -2405,11 +2417,11 @@
             end: 7.7,
             zIndex: 11,
             keyframes: {
-              x: isPortrait ? cx2 + 75 : cx2 + 355,
-              y: isPortrait ? cy + 170 : cy - 100,
+              x: isPortrait ? cx2 + 65 : cx2 + 355,
+              y: isPortrait ? cy + 175 : cy - 100,
               progress: [{ t: 0, v: 0 }, { t: 0.75, v: 1 }]
             },
-            props: { dx: -52, dy: -52, text: "360° FOLEY & SUB-BASS", color: "#38BDF8" }
+            props: { dx: -44, dy: -44, text: "360° FOLEY", color: "#38BDF8" }
           },
 
           {
@@ -2423,15 +2435,14 @@
             props: { shift: 26 }
           },
 
-          // STAGE 3 (8.0s - 11.0s): NEURAL LOCK & BRAND STAMP
           {
             id: "s3_eyebrow",
             type: "text",
             start: 8.0,
             end: 11.0,
             zIndex: 6,
-            keyframes: { x: cx3, y: 78, progress: [{ t: 0, v: 0 }, { t: 0.35, v: 1 }] },
-            props: { text: "SENSORY FOCUS LOCKED  ·  @MINDDECODEIN", size: 13, weight: 800, mono: true, color: "#10B981", reveal: "blur_up" }
+            keyframes: { x: cx3, y: isPortrait ? 140 : 78, progress: [{ t: 0, v: 0 }, { t: 0.35, v: 1 }] },
+            props: { text: "FOCUS LOCKED  ·  @MINDDECODEIN", size: 12, weight: 800, mono: true, color: "#10B981", reveal: "blur_up" }
           },
           {
             id: "s3_synapse",
@@ -2441,13 +2452,13 @@
             zIndex: 8,
             keyframes: {
               x: cx3,
-              y: cy - Math.round(72 * sc),
+              y: cy - (isPortrait ? 85 : 72),
               progress: [{ t: 0, v: 0 }, { t: 1.5, v: 1 }]
             },
             props: {
-              w: Math.round(760 * sc),
-              h: Math.round(170 * sc),
-              n1: "HEADPHONES ON",
+              w: isPortrait ? 540 : 760,
+              h: isPortrait ? 150 : 170,
+              n1: "HEADPHONES",
               n2: "FOLEY SYNC",
               n3: "DEEP FOCUS",
               n4: "LOCKED IN",
@@ -2462,12 +2473,12 @@
             end: 11.0,
             zIndex: 10,
             beatReactive: true,
-            keyframes: { x: cx3, y: cy + Math.round(125 * sc) },
+            keyframes: { x: cx3, y: cy + (isPortrait ? 115 : 125) },
             props: {
               kicker: "DECODING HUMAN PSYCHOLOGY",
               text: "MINDDECODE",
-              sub: "Watch till the very end — every second counts.",
-              size: Math.round(58 * sc),
+              sub: "Watch till the end — every second counts.",
+              size: isPortrait ? 48 : 58,
               color: "#E5B94C",
               accentColor: "#10B981"
             }
@@ -2496,6 +2507,7 @@
         ]
       };
     }
+
 
     function loadSignatureIntroPreview() {
       const W = blueprint?.project?.width || 1280;
@@ -2949,11 +2961,42 @@
     function updateAspectQuick() {
       if (!blueprint) return;
       const asp = document.getElementById("proj-aspect").value;
-      blueprint.project.width = asp === "9:16" ? 720 : 1280;
-      blueprint.project.height = asp === "9:16" ? 1280 : 720;
+      const newW = asp === "9:16" ? 720 : 1280;
+      const newH = asp === "9:16" ? 1280 : 720;
+      const oldW = blueprint.project.width || 1280;
+      const oldH = blueprint.project.height || 720;
+
+      if (oldW === newW && oldH === newH) return;
+
+      if (blueprint.project.title === "MindDecode_Signature_Intro_11s") {
+        loadSignatureIntroPreview();
+        return;
+      }
+
+      const sx = newW / oldW;
+      const sy = newH / oldH;
+
+      function scaleVal(val, ratio) {
+        if (typeof val === "number") return Math.round(val * ratio);
+        if (Array.isArray(val)) return val.map(k => ({ ...k, v: Math.round(k.v * ratio) }));
+        return val;
+      }
+
+      if (blueprint.camera?.x) blueprint.camera.x = scaleVal(blueprint.camera.x, sx);
+      if (blueprint.camera?.y) blueprint.camera.y = scaleVal(blueprint.camera.y, sy);
+
+      (blueprint.layers || []).forEach(l => {
+        if (l.keyframes?.x !== undefined) l.keyframes.x = scaleVal(l.keyframes.x, sx);
+        if (l.keyframes?.y !== undefined) l.keyframes.y = scaleVal(l.keyframes.y, sy);
+        if (l.props?.w && !l.screenSpace) l.props.w = Math.min(newW - 60, Math.round(l.props.w * sx));
+      });
+
+      blueprint.project.width = newW;
+      blueprint.project.height = newH;
       document.getElementById("json-editor").value = JSON.stringify(blueprint, null, 2);
       renderFrame(currentTime, false);
     }
+
 
     function checkClientHardware() {
       const hasWC = typeof VideoEncoder !== "undefined" && typeof AudioEncoder !== "undefined" && typeof Mp4Muxer !== "undefined";
